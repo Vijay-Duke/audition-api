@@ -9,6 +9,7 @@ import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.ClientHttpResponse;
+import org.springframework.lang.Nullable;
 import org.springframework.util.StreamUtils;
 
 /**
@@ -22,12 +23,13 @@ public class RestTemplateLoggingInterceptor implements ClientHttpRequestIntercep
 
     @Override
     public ClientHttpResponse intercept(final HttpRequest request,
-                                        final byte[] body,
+                                        @Nullable final byte[] body,
                                         final ClientHttpRequestExecution execution) throws IOException {
-        logRequest(request, body);
+        final byte[] requestBody = body == null ? new byte[0] : body;
+        logRequest(request, requestBody);
         final long startTime = System.currentTimeMillis();
 
-        final ClientHttpResponse response = execution.execute(request, body);
+        final ClientHttpResponse response = execution.execute(request, requestBody);
 
         final long duration = System.currentTimeMillis() - startTime;
         logResponse(request, response, duration);
@@ -39,7 +41,7 @@ public class RestTemplateLoggingInterceptor implements ClientHttpRequestIntercep
         if (LOG.isDebugEnabled()) {
             LOG.debug("==> Request: {} {}", request.getMethod(), request.getURI());
             LOG.debug("==> Headers:\n{}", formatHeaders(request.getHeaders()));
-            if (body != null && body.length > 0) {
+            if (body.length > 0) {
                 final String bodyStr = new String(body, StandardCharsets.UTF_8);
                 LOG.debug("==> Body: {}", truncateIfNeeded(bodyStr));
             }
@@ -62,11 +64,18 @@ public class RestTemplateLoggingInterceptor implements ClientHttpRequestIntercep
         }
     }
 
-    private String formatHeaders(final HttpHeaders headers) {
+    static String formatHeaders(final HttpHeaders headers) {
         final StringBuilder sb = new StringBuilder();
-        headers.forEach((name, values) ->
-            values.forEach(value -> sb.append("      ").append(name).append(": ").append(value).append('\n'))
-        );
+        headers.forEach((name, values) -> {
+            // Log only known content metadata. Custom headers can carry credentials too.
+            if (HttpHeaders.CONTENT_TYPE.equalsIgnoreCase(name)
+                || HttpHeaders.CONTENT_LENGTH.equalsIgnoreCase(name)
+                || HttpHeaders.ACCEPT.equalsIgnoreCase(name)) {
+                values.forEach(value -> sb.append("      ").append(name).append(": ").append(value).append('\n'));
+            } else {
+                sb.append("      ").append(name).append(": [redacted]\n");
+            }
+        });
         return sb.toString().stripTrailing();
     }
 
