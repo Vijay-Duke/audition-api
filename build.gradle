@@ -4,7 +4,7 @@ plugins {
     id 'io.spring.dependency-management' version '1.1.0'
     id "maven-publish"
     id 'jacoco'
-    id "com.github.spotbugs" version "5.0.14"
+    id "com.github.spotbugs" version "6.5.15"
     id "io.freefair.lombok" version "9.8.3"
     id "checkstyle"
     id "pmd"
@@ -18,6 +18,23 @@ targetCompatibility = '17'
 
 apply from: 'config/code-analysis.gradle'
 
+// The main script has access to the plugin's enum types.
+spotbugs {
+    ignoreFailures = false
+    effort = com.github.spotbugs.snom.Effort.valueOf("MAX")
+    reportLevel = com.github.spotbugs.snom.Confidence.valueOf("HIGH")
+}
+
+spotbugsMain {
+    reports {
+        html {
+            required = true
+            outputLocation = file("$buildDir/reports/spotbugs/spotbugs.html")
+            stylesheet = 'fancy-hist.xsl'
+        }
+    }
+}
+
 configurations {
     compileOnly {
         extendsFrom annotationProcessor
@@ -29,6 +46,8 @@ repositories {
 }
 
 ext {
+    // The default Spring Boot BOM predates the SystemProperties API used by SpotBugs.
+    set('commons-lang3.version', '3.22.0')
     set('springCloudVersion', "2022.0.1")
     set('springdocVersion', "2.0.4")
 }
@@ -63,7 +82,7 @@ dependencies {
     implementation "org.springframework.boot:spring-boot-starter-validation"
 
     // Override transitive dependency to fix CVE-2025-48924
-    implementation "org.apache.commons:commons-lang3:3.22.0"
+    implementation "org.apache.commons:commons-lang3"
 
     // Development tools
     developmentOnly "org.springframework.boot:spring-boot-devtools"
