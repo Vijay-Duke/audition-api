@@ -2,6 +2,7 @@ package com.audition.configuration;
 
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
+import org.jspecify.annotations.Nullable;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpHeaders;
@@ -9,7 +10,6 @@ import org.springframework.http.HttpRequest;
 import org.springframework.http.client.ClientHttpRequestExecution;
 import org.springframework.http.client.ClientHttpRequestInterceptor;
 import org.springframework.http.client.ClientHttpResponse;
-import org.springframework.lang.Nullable;
 import org.springframework.util.StreamUtils;
 
 /**
@@ -23,7 +23,7 @@ public class RestTemplateLoggingInterceptor implements ClientHttpRequestIntercep
 
     @Override
     public ClientHttpResponse intercept(final HttpRequest request,
-                                        @Nullable final byte[] body,
+                                        final byte @Nullable [] body,
                                         final ClientHttpRequestExecution execution) throws IOException {
         final byte[] requestBody = body == null ? new byte[0] : body;
         logRequest(request, requestBody);

@@ -1,9 +1,14 @@
 spring:
+  # Observe the first 429 response instead of retrying it after Retry-After.
+  http:
+    clients:
+      imperative:
+        factory: jdk
   config:
     import: "optional:configserver:"
   autoconfigure:
     exclude:
-      - org.springframework.boot.autoconfigure.jdbc.DataSourceAutoConfiguration
+      - org.springframework.boot.jdbc.autoconfigure.DataSourceAutoConfiguration
 
 application:
   connection:
