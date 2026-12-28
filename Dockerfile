@@ -10,6 +10,7 @@ COPY config config
 
 RUN chmod +x ./gradlew && ./gradlew dependencies --no-daemon
 
+COPY lombok.config .
 COPY src src
 
 RUN ./gradlew bootJar --no-daemon -x test

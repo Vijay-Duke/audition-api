@@ -28,7 +28,6 @@ import org.springframework.http.client.ClientHttpResponse;
 @MockitoSettings(strictness = Strictness.LENIENT)
 @DisplayName("RestTemplateLoggingInterceptor Tests")
 @SuppressWarnings("PMD.CloseResource") // Mock responses don't need closing
-@edu.umd.cs.findbugs.annotations.SuppressFBWarnings({"NP_NULL_PARAM_DEREF_NONVIRTUAL", "NP_NULL_PARAM_DEREF"})
 class RestTemplateLoggingInterceptorTest {
 
     private RestTemplateLoggingInterceptor interceptor;
@@ -69,7 +68,7 @@ class RestTemplateLoggingInterceptorTest {
     }
 
     @Test
-    @DisplayName("Should handle null body")
+    @DisplayName("Should forward an empty byte array when the request body is null")
     void shouldHandleNullBody() throws IOException {
         // Arrange
         when(request.getMethod()).thenReturn(HttpMethod.GET);
@@ -84,7 +83,23 @@ class RestTemplateLoggingInterceptorTest {
         final ClientHttpResponse result = interceptor.intercept(request, null, execution);
 
         // Assert
+        verify(execution).execute(request, new byte[0]);
         assertThat(result).isEqualTo(response);
+    }
+
+    @Test
+    @DisplayName("Only content metadata may appear in debug header values")
+    void shouldRedactSensitiveHeaderValues() {
+        final HttpHeaders headers = new HttpHeaders();
+        headers.add("content-type", "application/json");
+        headers.add(HttpHeaders.AUTHORIZATION, "Bearer test-credential");
+        headers.add(HttpHeaders.SET_COOKIE, "session=test-cookie");
+        headers.add("X-Api-Key", "test-key");
+
+        final String log = RestTemplateLoggingInterceptor.formatHeaders(headers);
+
+        assertThat(log).contains("application/json", "[redacted]")
+            .doesNotContain("test-credential", "test-cookie", "test-key");
     }
 
     @Test
@@ -119,11 +134,11 @@ class RestTemplateLoggingInterceptorTest {
         when(execution.execute(any(), any())).thenReturn(response);
 
         // Act
-        final ClientHttpResponse result = interceptor.intercept(request, null, execution);
+        final ClientHttpResponse result = interceptor.intercept(request, new byte[0], execution);
 
         // Assert
         assertThat(result).isEqualTo(response);
-        verify(execution).execute(request, null);
+        verify(execution).execute(request, new byte[0]);
     }
 
     @Test
@@ -139,7 +154,7 @@ class RestTemplateLoggingInterceptorTest {
         when(execution.execute(any(), any())).thenReturn(response);
 
         // Act
-        final ClientHttpResponse result = interceptor.intercept(request, null, execution);
+        final ClientHttpResponse result = interceptor.intercept(request, new byte[0], execution);
 
         // Assert
         assertThat(result).isEqualTo(response);
