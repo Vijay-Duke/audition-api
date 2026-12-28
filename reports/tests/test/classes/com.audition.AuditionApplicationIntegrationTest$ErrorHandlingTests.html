@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">1m1.96s</div>
+<div class="counter">1m2.43s</div>
 <p>duration</p>
 </div>
 </td>
@@ -81,13 +81,13 @@
 <tr>
 <td class="success">Should return 429 when rate limited with rate limit headers</td>
 <td class="success">shouldReturn429WhenRateLimited()</td>
-<td class="success">1m0.92s</td>
+<td class="success">1m1.37s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">Should return 503 when upstream API is unavailable</td>
 <td class="success">shouldReturn503WhenUpstreamUnavailable()</td>
-<td class="success">1.038s</td>
+<td class="success">1.059s</td>
 <td class="success">passed</td>
 </tr>
 </table>
@@ -95,47 +95,47 @@
 <div id="tab1" class="tab">
 <h2>Standard output</h2>
 <span class="code">
-<pre>04:49:39.591 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [ErrorHandlingTests]: using SpringBootContextLoader
-04:49:39.593 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests]: no resource found for suffixes {-context.xml, Context.groovy}.
-04:49:39.593 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests]: ErrorHandlingTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
-04:49:39.597 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using ContextCustomizers for test class [ErrorHandlingTests]: [DisableObservabilityContextCustomizer, PropertyMappingContextCustomizer, Customizer, ExcludeFilterContextCustomizer, DuplicateJsonObjectContextCustomizer, MockitoContextCustomizer, TestRestTemplateContextCustomizer, DynamicPropertiesContextCustomizer]
-04:49:39.598 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.audition.AuditionApplication for test class com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests
-04:49:39.603 [Test worker] DEBUG org.springframework.test.context.util.TestContextSpringFactoriesUtils - Skipping candidate TestExecutionListener [org.springframework.test.context.transaction.TransactionalTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: [org/springframework/transaction/interceptor/TransactionAttributeSource]
-04:49:39.605 [Test worker] DEBUG org.springframework.test.context.util.TestContextSpringFactoriesUtils - Skipping candidate TestExecutionListener [org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: [org/springframework/transaction/interceptor/TransactionAttribute]
-04:49:39.605 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners for test class [ErrorHandlingTests]: [ServletTestExecutionListener, DirtiesContextBeforeModesTestExecutionListener, ApplicationEventsTestExecutionListener, MockitoTestExecutionListener, DependencyInjectionTestExecutionListener, DirtiesContextTestExecutionListener, EventPublishingTestExecutionListener, RestDocsTestExecutionListener, MockRestServiceServerResetTestExecutionListener, MockMvcPrintOnlyOnFailureTestExecutionListener, WebDriverTestExecutionListener, MockWebServiceServerTestExecutionListener, ResetMocksTestExecutionListener]
-04:49:39.605 [Test worker] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: class [ErrorHandlingTests], class annotated with @DirtiesContext [false] with mode [null]
-04:49:39.615 [Test worker] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test class com.audition.AuditionApplicationIntegrationTest
-04:49:42,582 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@1de618b3 - Adding [jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.0.3/d781e7afbeb3d05ce361e9cc4fa7d38b15fb3862/spring-boot-3.0.3.jar!/org/springframework/boot/logging/logback/defaults.xml] to configuration watch list.
-04:49:42,582 |-INFO in ch.qos.logback.core.joran.spi.ConfigurationWatchList@3473e1bb - URL [jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.0.3/d781e7afbeb3d05ce361e9cc4fa7d38b15fb3862/spring-boot-3.0.3.jar!/org/springframework/boot/logging/logback/defaults.xml] is not of type file
-04:49:42,591 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
-04:49:42,591 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
-04:49:42,591 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
-04:49:42,761 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [console]
-04:49:42,761 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
-04:49:42,783 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
-04:49:42,871 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [flatfile] not referenced. Skipping further processing.
-04:49:42,871 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [logstash] not referenced. Skipping further processing.
-04:49:42,872 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.catalina.startup.DigesterFactory] to ERROR
-04:49:42,876 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating ERROR level on Logger[org.apache.catalina.startup.DigesterFactory] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.catalina.util.LifecycleBase] to ERROR
-04:49:42,877 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating ERROR level on Logger[org.apache.catalina.util.LifecycleBase] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.coyote.http11.Http11NioProtocol] to WARN
-04:49:42,877 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating WARN level on Logger[org.apache.coyote.http11.Http11NioProtocol] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.sshd.common.util.SecurityUtils] to WARN
-04:49:42,877 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating WARN level on Logger[org.apache.sshd.common.util.SecurityUtils] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.tomcat.util.net.NioSelectorPool] to WARN
-04:49:42,877 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating WARN level on Logger[org.apache.tomcat.util.net.NioSelectorPool] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.eclipse.jetty.util.component.AbstractLifeCycle] to ERROR
-04:49:42,877 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating ERROR level on Logger[org.eclipse.jetty.util.component.AbstractLifeCycle] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.validator.internal.util.Version] to WARN
-04:49:42,877 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating WARN level on Logger[org.hibernate.validator.internal.util.Version] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework.boot.actuate.endpoint.jmx] to WARN
-04:49:42,877 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating WARN level on Logger[org.springframework.boot.actuate.endpoint.jmx] onto the JUL framework
-04:49:42,877 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
-04:49:42,878 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@4a115c4c - Propagating INFO level on Logger[ROOT] onto the JUL framework
-04:49:42,881 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [console] to Logger[ROOT]
-04:49:42,881 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@55feda3f - End of configuration.
-04:49:42,881 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@787073b3 - Registering current configuration as safe fallback point
+<pre>04:56:33.876 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Neither @ContextConfiguration nor @ContextHierarchy found for test class [ErrorHandlingTests]: using SpringBootContextLoader
+04:56:33.880 [Test worker] DEBUG org.springframework.test.context.support.AbstractContextLoader - Could not detect default resource locations for test class [com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests]: no resource found for suffixes {-context.xml, Context.groovy}.
+04:56:33.883 [Test worker] INFO org.springframework.test.context.support.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests]: ErrorHandlingTests does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+04:56:33.887 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using ContextCustomizers for test class [ErrorHandlingTests]: [DisableObservabilityContextCustomizer, PropertyMappingContextCustomizer, Customizer, ExcludeFilterContextCustomizer, DuplicateJsonObjectContextCustomizer, MockitoContextCustomizer, TestRestTemplateContextCustomizer, DynamicPropertiesContextCustomizer]
+04:56:33.891 [Test worker] INFO org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.audition.AuditionApplication for test class com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests
+04:56:33.898 [Test worker] DEBUG org.springframework.test.context.util.TestContextSpringFactoriesUtils - Skipping candidate TestExecutionListener [org.springframework.test.context.transaction.TransactionalTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: [org/springframework/transaction/interceptor/TransactionAttributeSource]
+04:56:33.902 [Test worker] DEBUG org.springframework.test.context.util.TestContextSpringFactoriesUtils - Skipping candidate TestExecutionListener [org.springframework.test.context.jdbc.SqlScriptsTestExecutionListener] due to a missing dependency. Specify custom TestExecutionListener classes or make the default TestExecutionListener classes and their required dependencies available. Offending class: [org/springframework/transaction/interceptor/TransactionAttribute]
+04:56:33.903 [Test worker] DEBUG org.springframework.boot.test.context.SpringBootTestContextBootstrapper - Using TestExecutionListeners for test class [ErrorHandlingTests]: [ServletTestExecutionListener, DirtiesContextBeforeModesTestExecutionListener, ApplicationEventsTestExecutionListener, MockitoTestExecutionListener, DependencyInjectionTestExecutionListener, DirtiesContextTestExecutionListener, EventPublishingTestExecutionListener, RestDocsTestExecutionListener, MockRestServiceServerResetTestExecutionListener, MockMvcPrintOnlyOnFailureTestExecutionListener, WebDriverTestExecutionListener, MockWebServiceServerTestExecutionListener, ResetMocksTestExecutionListener]
+04:56:33.906 [Test worker] DEBUG org.springframework.test.context.support.AbstractDirtiesContextTestExecutionListener - Before test class: class [ErrorHandlingTests], class annotated with @DirtiesContext [false] with mode [null]
+04:56:33.932 [Test worker] DEBUG org.springframework.test.context.support.DependencyInjectionTestExecutionListener - Performing dependency injection for test class com.audition.AuditionApplicationIntegrationTest
+04:56:37,593 |-INFO in ch.qos.logback.core.joran.util.ConfigurationWatchListUtil@26b6454d - Adding [jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.0.3/d781e7afbeb3d05ce361e9cc4fa7d38b15fb3862/spring-boot-3.0.3.jar!/org/springframework/boot/logging/logback/defaults.xml] to configuration watch list.
+04:56:37,593 |-INFO in ch.qos.logback.core.joran.spi.ConfigurationWatchList@6e41c74d - URL [jar:file:/home/runner/.gradle/caches/modules-2/files-2.1/org.springframework.boot/spring-boot/3.0.3/d781e7afbeb3d05ce361e9cc4fa7d38b15fb3862/spring-boot-3.0.3.jar!/org/springframework/boot/logging/logback/defaults.xml] is not of type file
+04:56:37,606 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word clr with class [org.springframework.boot.logging.logback.ColorConverter]
+04:56:37,606 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wex with class [org.springframework.boot.logging.logback.WhitespaceThrowableProxyConverter]
+04:56:37,606 |-INFO in ch.qos.logback.core.joran.action.ConversionRuleAction - registering conversion word wEx with class [org.springframework.boot.logging.logback.ExtendedWhitespaceThrowableProxyConverter]
+04:56:37,765 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - Processing appender named [console]
+04:56:37,765 |-INFO in ch.qos.logback.core.model.processor.AppenderModelHandler - About to instantiate appender of type [ch.qos.logback.core.ConsoleAppender]
+04:56:37,784 |-INFO in ch.qos.logback.core.model.processor.ImplicitModelHandler - Assuming default type [ch.qos.logback.classic.encoder.PatternLayoutEncoder] for [encoder] property
+04:56:37,888 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [flatfile] not referenced. Skipping further processing.
+04:56:37,888 |-WARN in ch.qos.logback.core.model.processor.AppenderModelHandler - Appender named [logstash] not referenced. Skipping further processing.
+04:56:37,889 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.catalina.startup.DigesterFactory] to ERROR
+04:56:37,889 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating ERROR level on Logger[org.apache.catalina.startup.DigesterFactory] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.catalina.util.LifecycleBase] to ERROR
+04:56:37,890 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating ERROR level on Logger[org.apache.catalina.util.LifecycleBase] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.coyote.http11.Http11NioProtocol] to WARN
+04:56:37,890 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating WARN level on Logger[org.apache.coyote.http11.Http11NioProtocol] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.sshd.common.util.SecurityUtils] to WARN
+04:56:37,890 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating WARN level on Logger[org.apache.sshd.common.util.SecurityUtils] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.apache.tomcat.util.net.NioSelectorPool] to WARN
+04:56:37,890 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating WARN level on Logger[org.apache.tomcat.util.net.NioSelectorPool] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.eclipse.jetty.util.component.AbstractLifeCycle] to ERROR
+04:56:37,890 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating ERROR level on Logger[org.eclipse.jetty.util.component.AbstractLifeCycle] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.hibernate.validator.internal.util.Version] to WARN
+04:56:37,890 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating WARN level on Logger[org.hibernate.validator.internal.util.Version] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.LoggerModelHandler - Setting level of logger [org.springframework.boot.actuate.endpoint.jmx] to WARN
+04:56:37,890 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating WARN level on Logger[org.springframework.boot.actuate.endpoint.jmx] onto the JUL framework
+04:56:37,890 |-INFO in ch.qos.logback.classic.model.processor.RootLoggerModelHandler - Setting level of ROOT logger to INFO
+04:56:37,891 |-INFO in ch.qos.logback.classic.jul.LevelChangePropagator@24537e30 - Propagating INFO level on Logger[ROOT] onto the JUL framework
+04:56:37,891 |-INFO in ch.qos.logback.core.model.processor.AppenderRefModelHandler - Attaching appender named [console] to Logger[ROOT]
+04:56:37,891 |-INFO in ch.qos.logback.core.model.processor.DefaultProcessor@280b9922 - End of configuration.
+04:56:37,891 |-INFO in org.springframework.boot.logging.logback.SpringBootJoranConfigurator@3c833d43 - Registering current configuration as safe fallback point
 
 
   .   ____          _            __ _ _
@@ -146,34 +146,34 @@
  =========|_|==============|___/=/_/_/_/
  :: Spring Boot ::                (v3.0.3)
 
-2026-12-28 04:49:43.319  INFO 2474 --- [    Test worker] c.a.AuditionApplicationIntegrationTest   : Starting AuditionApplicationIntegrationTest using Java 17.0.21.1 with PID 2474 (started by runner in /home/runner/work/audition-api/audition-api)
-2026-12-28 04:49:43.327  INFO 2474 --- [    Test worker] c.a.AuditionApplicationIntegrationTest   : No active profile set, falling back to 1 default profile: &quot;default&quot;
-2026-12-28 04:49:43.406  INFO 2474 --- [    Test worker] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
-2026-12-28 04:49:43.410  INFO 2474 --- [    Test worker] o.s.c.c.c.ConfigServerConfigDataLoader   : Connect Timeout Exception on Url - http://localhost:8888. Will try the next url if available
-2026-12-28 04:49:43.410  WARN 2474 --- [    Test worker] o.s.c.c.c.ConfigServerConfigDataLoader   : Could not locate PropertySource ([ConfigServerConfigDataResource@22263e1a uris = array&lt;String&gt;['http://localhost:8888'], optional = true, profiles = list['default']]): I/O error on GET request for &quot;http://localhost:8888/application/default&quot;: Connection refused
-2026-12-28 04:49:48.573  INFO 2474 --- [    Test worker] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8cedff15-2817-3db4-a3ee-822b35614823
-2026-12-28 04:49:50.237  INFO 2474 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 0 (http)
-2026-12-28 04:49:50.270  INFO 2474 --- [    Test worker] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
-2026-12-28 04:49:50.272  INFO 2474 --- [    Test worker] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.5]
-2026-12-28 04:49:50.378  INFO 2474 --- [    Test worker] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
-2026-12-28 04:49:50.379  INFO 2474 --- [    Test worker] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 6961 ms
-2026-12-28 04:49:52.673  INFO 2474 --- [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
-2026-12-28 04:49:52.799  INFO 2474 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 44043 (http) with context path ''
-2026-12-28 04:49:52.821  INFO 2474 --- [    Test worker] c.a.AuditionApplicationIntegrationTest   : Started AuditionApplicationIntegrationTest in 13.17 seconds (process running for 17.617)
-2026-12-28 04:49:53.338  INFO 2474 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
-2026-12-28 04:49:53.339  INFO 2474 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
-2026-12-28 04:49:53.342  INFO 2474 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 3 ms
-2026-12-28 04:49:53.649 ERROR 2474 --- [o-auto-1-exec-1] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 429 Too Many Requests: [no body]
-2026-12-28 04:49:53.650  WARN 2474 --- [o-auto-1-exec-1] c.a.i.AuditionIntegrationClient          : Rate limited, will retry: 429 Too Many Requests: [no body]
-2026-12-28 04:49:53.654  WARN 2474 --- [o-auto-1-exec-1] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 429 Too Many Requests: [no body]
-2026-12-28 04:49:53.658  WARN 2474 --- [o-auto-1-exec-1] c.a.w.advice.ExceptionControllerAdvice   : Client error [Rate Limit Exceeded]: API rate limit exceeded. Please try again later.
-2026-12-28 04:50:53.722 ERROR 2474 --- [o-auto-1-exec-3] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 429 Too Many Requests: [no body]
-2026-12-28 04:50:53.722  WARN 2474 --- [o-auto-1-exec-3] c.a.i.AuditionIntegrationClient          : Rate limited, will retry: 429 Too Many Requests: [no body]
-2026-12-28 04:50:53.722  WARN 2474 --- [o-auto-1-exec-3] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 429 Too Many Requests: [no body]
-2026-12-28 04:50:53.723  WARN 2474 --- [o-auto-1-exec-3] c.a.w.advice.ExceptionControllerAdvice   : Client error [Rate Limit Exceeded]: API rate limit exceeded. Please try again later.
-2026-12-28 04:50:53.809 ERROR 2474 --- [o-auto-1-exec-4] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 500 Server Error: [no body]
-2026-12-28 04:50:53.810  WARN 2474 --- [o-auto-1-exec-4] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 500 Server Error: [no body]
-2026-12-28 04:50:53.810 ERROR 2474 --- [o-auto-1-exec-4] c.a.w.advice.ExceptionControllerAdvice   : System exception occurred [Service Unavailable]: Service temporarily unavailable. Please try again later.
+2026-12-28 04:56:38.328  INFO 2739 --- [    Test worker] c.a.AuditionApplicationIntegrationTest   : Starting AuditionApplicationIntegrationTest using Java 17.0.21.1 with PID 2739 (started by runner in /home/runner/work/audition-api/audition-api)
+2026-12-28 04:56:38.336  INFO 2739 --- [    Test worker] c.a.AuditionApplicationIntegrationTest   : No active profile set, falling back to 1 default profile: &quot;default&quot;
+2026-12-28 04:56:38.424  INFO 2739 --- [    Test worker] o.s.c.c.c.ConfigServerConfigDataLoader   : Fetching config from server at : http://localhost:8888
+2026-12-28 04:56:38.425  INFO 2739 --- [    Test worker] o.s.c.c.c.ConfigServerConfigDataLoader   : Connect Timeout Exception on Url - http://localhost:8888. Will try the next url if available
+2026-12-28 04:56:38.428  WARN 2739 --- [    Test worker] o.s.c.c.c.ConfigServerConfigDataLoader   : Could not locate PropertySource ([ConfigServerConfigDataResource@574ffd63 uris = array&lt;String&gt;['http://localhost:8888'], optional = true, profiles = list['default']]): I/O error on GET request for &quot;http://localhost:8888/application/default&quot;: Connection refused
+2026-12-28 04:56:44.027  INFO 2739 --- [    Test worker] o.s.cloud.context.scope.GenericScope     : BeanFactory id=8cedff15-2817-3db4-a3ee-822b35614823
+2026-12-28 04:56:46.412  INFO 2739 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat initialized with port(s): 0 (http)
+2026-12-28 04:56:46.482  INFO 2739 --- [    Test worker] o.apache.catalina.core.StandardService   : Starting service [Tomcat]
+2026-12-28 04:56:46.487  INFO 2739 --- [    Test worker] o.apache.catalina.core.StandardEngine    : Starting Servlet engine: [Apache Tomcat/10.1.5]
+2026-12-28 04:56:46.957  INFO 2739 --- [    Test worker] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring embedded WebApplicationContext
+2026-12-28 04:56:46.964  INFO 2739 --- [    Test worker] w.s.c.ServletWebServerApplicationContext : Root WebApplicationContext: initialization completed in 8518 ms
+2026-12-28 04:56:52.252  INFO 2739 --- [    Test worker] o.s.b.a.e.web.EndpointLinksResolver      : Exposing 1 endpoint(s) beneath base path '/actuator'
+2026-12-28 04:56:52.452  INFO 2739 --- [    Test worker] o.s.b.w.embedded.tomcat.TomcatWebServer  : Tomcat started on port(s): 43903 (http) with context path ''
+2026-12-28 04:56:52.490  INFO 2739 --- [    Test worker] c.a.AuditionApplicationIntegrationTest   : Started AuditionApplicationIntegrationTest in 18.448 seconds (process running for 25.042)
+2026-12-28 04:56:53.259  INFO 2739 --- [o-auto-1-exec-1] o.a.c.c.C.[Tomcat].[localhost].[/]       : Initializing Spring DispatcherServlet 'dispatcherServlet'
+2026-12-28 04:56:53.261  INFO 2739 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Initializing Servlet 'dispatcherServlet'
+2026-12-28 04:56:53.264  INFO 2739 --- [o-auto-1-exec-1] o.s.web.servlet.DispatcherServlet        : Completed initialization in 2 ms
+2026-12-28 04:56:53.691 ERROR 2739 --- [o-auto-1-exec-1] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 429 Too Many Requests: [no body]
+2026-12-28 04:56:53.693  WARN 2739 --- [o-auto-1-exec-1] c.a.i.AuditionIntegrationClient          : Rate limited, will retry: 429 Too Many Requests: [no body]
+2026-12-28 04:56:53.698  WARN 2739 --- [o-auto-1-exec-1] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 429 Too Many Requests: [no body]
+2026-12-28 04:56:53.701  WARN 2739 --- [o-auto-1-exec-1] c.a.w.advice.ExceptionControllerAdvice   : Client error [Rate Limit Exceeded]: API rate limit exceeded. Please try again later.
+2026-12-28 04:57:53.786 ERROR 2739 --- [o-auto-1-exec-3] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 429 Too Many Requests: [no body]
+2026-12-28 04:57:53.788  WARN 2739 --- [o-auto-1-exec-3] c.a.i.AuditionIntegrationClient          : Rate limited, will retry: 429 Too Many Requests: [no body]
+2026-12-28 04:57:53.788  WARN 2739 --- [o-auto-1-exec-3] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 429 Too Many Requests: [no body]
+2026-12-28 04:57:53.789  WARN 2739 --- [o-auto-1-exec-3] c.a.w.advice.ExceptionControllerAdvice   : Client error [Rate Limit Exceeded]: API rate limit exceeded. Please try again later.
+2026-12-28 04:57:53.965 ERROR 2739 --- [o-auto-1-exec-5] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 500 Server Error: [no body]
+2026-12-28 04:57:53.965  WARN 2739 --- [o-auto-1-exec-5] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 500 Server Error: [no body]
+2026-12-28 04:57:53.966 ERROR 2739 --- [o-auto-1-exec-5] c.a.w.advice.ExceptionControllerAdvice   : System exception occurred [Service Unavailable]: Service temporarily unavailable. Please try again later.
 
 com.audition.common.exception.SystemException: Service temporarily unavailable. Please try again later.
 	at com.audition.common.exception.SystemException.serviceUnavailable(SystemException.java:106)
@@ -324,9 +324,9 @@ Caused by: org.springframework.web.client.HttpServerErrorException$InternalServe
 	at io.github.resilience4j.spring6.fallback.DefaultFallbackDecorator.lambda$decorate$0(DefaultFallbackDecorator.java:36)
 	... 108 common frames omitted
 
-2026-12-28 04:50:54.824 ERROR 2474 --- [o-auto-1-exec-5] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 500 Server Error: [no body]
-2026-12-28 04:50:54.824  WARN 2474 --- [o-auto-1-exec-5] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 500 Server Error: [no body]
-2026-12-28 04:50:54.825 ERROR 2474 --- [o-auto-1-exec-5] c.a.w.advice.ExceptionControllerAdvice   : System exception occurred [Service Unavailable]: Service temporarily unavailable. Please try again later.
+2026-12-28 04:57:54.985 ERROR 2739 --- [o-auto-1-exec-4] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 500 Server Error: [no body]
+2026-12-28 04:57:54.986  WARN 2739 --- [o-auto-1-exec-4] c.a.i.AuditionIntegrationClient          : Circuit breaker fallback for getPosts: 500 Server Error: [no body]
+2026-12-28 04:57:54.986 ERROR 2739 --- [o-auto-1-exec-4] c.a.w.advice.ExceptionControllerAdvice   : System exception occurred [Service Unavailable]: Service temporarily unavailable. Please try again later.
 
 com.audition.common.exception.SystemException: Service temporarily unavailable. Please try again later.
 	at com.audition.common.exception.SystemException.serviceUnavailable(SystemException.java:106)
@@ -488,7 +488,7 @@ Caused by: org.springframework.web.client.HttpServerErrorException$InternalServe
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="http://www.gradle.org">Gradle 7.6</a> at Dec 28, 2026, 4:50:57 AM</p>
+<a href="http://www.gradle.org">Gradle 7.6</a> at Dec 28, 2026, 4:57:59 AM</p>
 </div>
 </div>
 </body>
