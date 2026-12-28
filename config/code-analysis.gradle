@@ -59,19 +59,3 @@ jacocoTestCoverageVerification {
         }
     }
 }
-
-spotbugs {
-    ignoreFailures = true
-    effort = 'max'
-    reportLevel = 'high'
-}
-
-spotbugsMain {
-    reports {
-        html {
-            required = true
-            outputLocation = file("$buildDir/reports/spotbugs/spotbugs.html")
-            stylesheet = 'fancy-hist.xsl'
-        }
-    }
-}
