@@ -41,7 +41,7 @@
 </td>
 <td>
 <div class="infoBox" id="duration">
-<div class="counter">0.029s</div>
+<div class="counter">0.032s</div>
 <p>duration</p>
 </div>
 </td>
@@ -81,31 +81,31 @@
 <tr>
 <td class="success">Should handle 429 Too Many Requests by rethrowing for retry</td>
 <td class="success">shouldHandle429TooManyRequests()</td>
-<td class="success">0.002s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">HTTP 400 should throw SystemException with status 400</td>
 <td class="success">shouldHandle4xxClientErrors(int)[1]</td>
-<td class="success">0.012s</td>
+<td class="success">0.013s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">HTTP 401 should throw SystemException with status 401</td>
 <td class="success">shouldHandle4xxClientErrors(int)[2]</td>
-<td class="success">0.001s</td>
+<td class="success">0.002s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">HTTP 403 should throw SystemException with status 403</td>
 <td class="success">shouldHandle4xxClientErrors(int)[3]</td>
-<td class="success">0.001s</td>
+<td class="success">0.002s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">HTTP 500 should be rethrown for retry</td>
 <td class="success">shouldHandle5xxServerErrors(int)[1]</td>
-<td class="success">0.002s</td>
+<td class="success">0.003s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -117,7 +117,7 @@
 <tr>
 <td class="success">HTTP 503 should be rethrown for retry</td>
 <td class="success">shouldHandle5xxServerErrors(int)[3]</td>
-<td class="success">0.002s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -129,7 +129,7 @@
 <tr>
 <td class="success">Should rethrow connection timeout for retry</td>
 <td class="success">shouldHandleConnectionTimeout()</td>
-<td class="success">0.002s</td>
+<td class="success">0.001s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -141,13 +141,13 @@
 <tr>
 <td class="success">Should rethrow server errors in getPostById for retry</td>
 <td class="success">shouldHandleErrorsInGetPostById()</td>
-<td class="success">0.001s</td>
+<td class="success">0.002s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
 <td class="success">Should rethrow server errors in getPostWithComments for retry</td>
 <td class="success">shouldHandleErrorsInGetPostWithComments()</td>
-<td class="success">0.001s</td>
+<td class="success">0.002s</td>
 <td class="success">passed</td>
 </tr>
 <tr>
@@ -161,8 +161,8 @@
 <div id="tab1" class="tab">
 <h2>Standard output</h2>
 <span class="code">
-<pre>2026-09-07 05:31:21.693 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Connection error fetching posts: Connection timed out
-2026-09-07 05:31:21.695 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Unexpected error fetching posts: Unexpected error
+<pre>2026-12-28 04:50:56.815 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Connection error fetching posts: Connection timed out
+2026-12-28 04:50:56.817 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Unexpected error fetching posts: Unexpected error
 
 org.springframework.web.client.RestClientException: Unexpected error
 	at com.audition.integration.AuditionIntegrationClient.lambda$getPosts$0(AuditionIntegrationClient.java:51)
@@ -270,18 +270,18 @@ org.springframework.web.client.RestClientException: Unexpected error
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.run(GradleWorkerMain.java:69)
 	at worker.org.gradle.process.internal.worker.GradleWorkerMain.main(GradleWorkerMain.java:74)
 
-2026-09-07 05:31:21.720 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 400 BAD_REQUEST
-2026-09-07 05:31:21.724 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 401 UNAUTHORIZED
-2026-09-07 05:31:21.725 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 403 FORBIDDEN
-2026-09-07 05:31:21.727 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching Post with id 1: 503 SERVICE_UNAVAILABLE
-2026-09-07 05:31:21.730 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 500 INTERNAL_SERVER_ERROR
-2026-09-07 05:31:21.732 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 502 BAD_GATEWAY
-2026-09-07 05:31:21.734 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 503 SERVICE_UNAVAILABLE
-2026-09-07 05:31:21.736 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 504 GATEWAY_TIMEOUT
-2026-09-07 05:31:21.737 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching Post with id 1: 503 SERVICE_UNAVAILABLE
-2026-09-07 05:31:21.739 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 429 TOO_MANY_REQUESTS
-2026-09-07 05:31:21.739  WARN 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Rate limited, will retry: 429 TOO_MANY_REQUESTS
-2026-09-07 05:31:21.741 ERROR 2450 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Connection error fetching comments for post with id 1: Connection refused
+2026-12-28 04:50:56.840 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 400 BAD_REQUEST
+2026-12-28 04:50:56.847 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 401 UNAUTHORIZED
+2026-12-28 04:50:56.850 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 403 FORBIDDEN
+2026-12-28 04:50:56.853 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching Post with id 1: 503 SERVICE_UNAVAILABLE
+2026-12-28 04:50:56.855 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 500 INTERNAL_SERVER_ERROR
+2026-12-28 04:50:56.859 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 502 BAD_GATEWAY
+2026-12-28 04:50:56.861 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 503 SERVICE_UNAVAILABLE
+2026-12-28 04:50:56.862 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching posts: 504 GATEWAY_TIMEOUT
+2026-12-28 04:50:56.864 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Server error fetching Post with id 1: 503 SERVICE_UNAVAILABLE
+2026-12-28 04:50:56.866 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Client error fetching posts: 429 TOO_MANY_REQUESTS
+2026-12-28 04:50:56.866  WARN 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Rate limited, will retry: 429 TOO_MANY_REQUESTS
+2026-12-28 04:50:56.867 ERROR 2474 --- [    Test worker] c.a.i.AuditionIntegrationClient          : Connection error fetching comments for post with id 1: Connection refused
 </pre>
 </span>
 </div>
@@ -293,7 +293,7 @@ org.springframework.web.client.RestClientException: Unexpected error
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="http://www.gradle.org">Gradle 7.6</a> at Sep 7, 2026, 5:31:22 AM</p>
+<a href="http://www.gradle.org">Gradle 7.6</a> at Dec 28, 2026, 4:50:57 AM</p>
 </div>
 </div>
 </body>

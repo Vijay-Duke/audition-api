@@ -36,8 +36,8 @@
           }
         ],
         "responses": {
-          "400": {
-            "description": "Invalid request parameters",
+          "503": {
+            "description": "Upstream service unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -59,8 +59,8 @@
               }
             }
           },
-          "503": {
-            "description": "Upstream service unavailable",
+          "400": {
+            "description": "Invalid request parameters",
             "content": {
               "application/json": {
                 "schema": {
@@ -162,16 +162,6 @@
           }
         ],
         "responses": {
-          "404": {
-            "description": "Post not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetail"
-                }
-              }
-            }
-          },
           "400": {
             "description": "Invalid post ID (must be positive number)",
             "content": {
@@ -184,6 +174,16 @@
           },
           "503": {
             "description": "Upstream service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Post not found",
             "content": {
               "application/json": {
                 "schema": {
