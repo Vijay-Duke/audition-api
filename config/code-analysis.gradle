@@ -2,7 +2,7 @@ tasks.withType(Checkstyle) {
     reports {
         xml.required = false
         html.required = true
-        html.stylesheet resources.text.fromFile('config/checkstyle/checkstyle-noframes-sorted.xsl')
+        html.stylesheet = resources.text.fromFile('config/checkstyle/checkstyle-noframes-sorted.xsl')
     }
 }
 
@@ -35,7 +35,7 @@ jacocoTestReport {
 }
 
 jacoco {
-    toolVersion = "0.8.8"
+    toolVersion = "0.8.16"
 }
 
 jacocoTestCoverageVerification {

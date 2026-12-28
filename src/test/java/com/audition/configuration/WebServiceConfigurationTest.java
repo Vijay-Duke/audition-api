@@ -3,16 +3,17 @@ package com.audition.configuration;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import com.fasterxml.jackson.annotation.JsonInclude;
-import com.fasterxml.jackson.databind.DeserializationFeature;
-import com.fasterxml.jackson.databind.ObjectMapper;
-import com.fasterxml.jackson.databind.PropertyNamingStrategies;
-import com.fasterxml.jackson.databind.SerializationFeature;
+import java.time.LocalDate;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-import org.springframework.http.converter.json.MappingJackson2HttpMessageConverter;
+import org.springframework.http.converter.json.JacksonJsonHttpMessageConverter;
 import org.springframework.web.client.RestTemplate;
+import tools.jackson.databind.DeserializationFeature;
+import tools.jackson.databind.PropertyNamingStrategies;
+import tools.jackson.databind.cfg.DateTimeFeature;
+import tools.jackson.databind.json.JsonMapper;
 
 @DisplayName("WebServiceConfiguration Tests")
 class WebServiceConfigurationTest {
@@ -38,7 +39,7 @@ class WebServiceConfigurationTest {
         @DisplayName("Should create ObjectMapper bean")
         void shouldCreateObjectMapperBean() {
             // Act
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Assert
             assertThat(objectMapper).isNotNull();
@@ -48,10 +49,10 @@ class WebServiceConfigurationTest {
         @DisplayName("Should configure ObjectMapper to not fail on unknown properties")
         void shouldConfigureNotFailOnUnknownProperties() {
             // Act
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Assert
-            assertThat(objectMapper.getDeserializationConfig()
+            assertThat(objectMapper.deserializationConfig()
                 .isEnabled(DeserializationFeature.FAIL_ON_UNKNOWN_PROPERTIES)).isFalse();
         }
 
@@ -59,10 +60,10 @@ class WebServiceConfigurationTest {
         @DisplayName("Should configure ObjectMapper with lower camel case naming strategy")
         void shouldConfigureLowerCamelCaseNaming() {
             // Act
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Assert
-            assertThat(objectMapper.getPropertyNamingStrategy())
+            assertThat(objectMapper.serializationConfig().getPropertyNamingStrategy())
                 .isEqualTo(PropertyNamingStrategies.LOWER_CAMEL_CASE);
         }
 
@@ -70,10 +71,10 @@ class WebServiceConfigurationTest {
         @DisplayName("Should configure ObjectMapper to exclude null values")
         void shouldExcludeNullValues() {
             // Act
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Assert
-            assertThat(objectMapper.getSerializationConfig()
+            assertThat(objectMapper.serializationConfig()
                 .getDefaultPropertyInclusion().getValueInclusion())
                 .isEqualTo(JsonInclude.Include.NON_EMPTY);
         }
@@ -82,22 +83,24 @@ class WebServiceConfigurationTest {
         @DisplayName("Should configure ObjectMapper to not write dates as timestamps")
         void shouldNotWriteDatesAsTimestamps() {
             // Act
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Assert
-            assertThat(objectMapper.getSerializationConfig()
-                .isEnabled(SerializationFeature.WRITE_DATES_AS_TIMESTAMPS)).isFalse();
+            assertThat(objectMapper.serializationConfig()
+                .isEnabled(DateTimeFeature.WRITE_DATES_AS_TIMESTAMPS)).isFalse();
         }
 
         @Test
-        @DisplayName("Should register JavaTimeModule for Java 8 date/time support")
-        void shouldRegisterJavaTimeModule() {
+        @DisplayName("Should round-trip Java time values as ISO dates")
+        void shouldRoundTripJavaTime() {
             // Act
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Assert
-            assertThat(objectMapper.getRegisteredModuleIds())
-                .anyMatch(id -> id.toString().contains("jackson-datatype-jsr310"));
+            final LocalDate date = LocalDate.of(2026, 1, 2);
+            final String json = objectMapper.writeValueAsString(date);
+            assertThat(json).isEqualTo("\"2026-01-02\"");
+            assertThat(objectMapper.readValue(json, LocalDate.class)).isEqualTo(date);
         }
     }
 
@@ -109,7 +112,7 @@ class WebServiceConfigurationTest {
         @DisplayName("Should create RestTemplate bean")
         void shouldCreateRestTemplateBean() {
             // Arrange
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Act
             final RestTemplate restTemplate = configuration.restTemplate(objectMapper);
@@ -122,7 +125,7 @@ class WebServiceConfigurationTest {
         @DisplayName("Should configure RestTemplate with Jackson message converter")
         void shouldConfigureJacksonMessageConverter() {
             // Arrange
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Act
             final RestTemplate restTemplate = configuration.restTemplate(objectMapper);
@@ -130,14 +133,14 @@ class WebServiceConfigurationTest {
             // Assert - RestTemplate preserves default converters, just replaces Jackson one
             assertThat(restTemplate.getMessageConverters())
                 .isNotEmpty()
-                .anyMatch(converter -> converter instanceof MappingJackson2HttpMessageConverter);
+                .anyMatch(converter -> converter instanceof JacksonJsonHttpMessageConverter);
         }
 
         @Test
         @DisplayName("Should configure RestTemplate with request factory")
         void shouldConfigureRequestFactory() {
             // Arrange
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Act
             final RestTemplate restTemplate = configuration.restTemplate(objectMapper);
@@ -150,7 +153,7 @@ class WebServiceConfigurationTest {
         @DisplayName("Should configure RestTemplate with logging interceptor")
         void shouldConfigureLoggingInterceptor() {
             // Arrange
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Act
             final RestTemplate restTemplate = configuration.restTemplate(objectMapper);
@@ -165,19 +168,19 @@ class WebServiceConfigurationTest {
         @DisplayName("RestTemplate message converter should use provided ObjectMapper")
         void restTemplateMessageConverterShouldUseProvidedObjectMapper() {
             // Arrange
-            final ObjectMapper objectMapper = configuration.objectMapper();
+            final JsonMapper objectMapper = configuration.objectMapper();
 
             // Act
             final RestTemplate restTemplate = configuration.restTemplate(objectMapper);
 
             // Assert - find the Jackson converter and verify it uses our ObjectMapper
-            final MappingJackson2HttpMessageConverter jacksonConverter = restTemplate.getMessageConverters()
+            final JacksonJsonHttpMessageConverter jacksonConverter = restTemplate.getMessageConverters()
                 .stream()
-                .filter(MappingJackson2HttpMessageConverter.class::isInstance)
-                .map(MappingJackson2HttpMessageConverter.class::cast)
+                .filter(JacksonJsonHttpMessageConverter.class::isInstance)
+                .map(JacksonJsonHttpMessageConverter.class::cast)
                 .findFirst()
                 .orElseThrow();
-            assertThat(jacksonConverter.getObjectMapper()).isEqualTo(objectMapper);
+            assertThat(jacksonConverter.getMapper()).isEqualTo(objectMapper);
         }
     }
 }

@@ -1,7 +1,7 @@
 plugins {
     id 'java'
-    id 'org.springframework.boot' version '3.0.3'
-    id 'io.spring.dependency-management' version '1.1.0'
+    id 'org.springframework.boot' version '4.2.1'
+    id 'io.spring.dependency-management' version '1.1.7'
     id "maven-publish"
     id 'jacoco'
     id "com.github.spotbugs" version "6.5.15"
@@ -13,8 +13,11 @@ plugins {
 
 group = 'com.audition'
 version = '0.0.1-SNAPSHOT'
-sourceCompatibility = '17'
-targetCompatibility = '17'
+
+// Keep the published bytecode and Java API surface compatible with Java 17.
+tasks.withType(JavaCompile).configureEach {
+    options.release = 17
+}
 
 apply from: 'config/code-analysis.gradle'
 
@@ -46,17 +49,18 @@ repositories {
 }
 
 ext {
-    // The default Spring Boot BOM predates the SystemProperties API used by SpotBugs.
+    // Use the same Commons Lang version in the app and SpotBugs.
     set('commons-lang3.version', '3.22.0')
-    set('springCloudVersion', "2022.0.1")
-    set('springdocVersion', "2.0.4")
+    set('springCloudVersion', "2026.0.1")
+    set('springdocVersion', "3.3.1")
 }
 
 dependencies {
     // Core web functionality
-    implementation "org.springframework.boot:spring-boot-starter-web"
+    implementation "org.springframework.boot:spring-boot-starter-webmvc"
+    implementation "org.springframework.boot:spring-boot-starter-restclient"
     implementation "org.springframework.boot:spring-boot-starter-actuator"
-    implementation "org.springframework.boot:spring-boot-starter-aop"
+    implementation "org.springframework.boot:spring-boot-starter-aspectj"
 
     // External configuration
     implementation "org.springframework.cloud:spring-cloud-starter-config"
@@ -65,18 +69,15 @@ dependencies {
     implementation "org.springframework.cloud:spring-cloud-starter-circuitbreaker-resilience4j"
 
     // Observability - tracing and metrics
-    implementation "io.micrometer:micrometer-tracing-bridge-brave"
+    implementation "org.springframework.boot:spring-boot-micrometer-tracing-brave"
     implementation "io.micrometer:micrometer-tracing"
     runtimeOnly "io.micrometer:micrometer-registry-prometheus"
 
     // Structured JSON logging for production (used by logback-spring.xml)
-    implementation "net.logstash.logback:logstash-logback-encoder:7.4"
+    implementation "net.logstash.logback:logstash-logback-encoder:9.0"
 
     // API documentation
     implementation "org.springdoc:springdoc-openapi-starter-webmvc-ui:${springdocVersion}"
-
-    // Jackson Java 8 date/time support (thread-safe alternative to SimpleDateFormat)
-    implementation "com.fasterxml.jackson.datatype:jackson-datatype-jsr310"
 
     // Validation
     implementation "org.springframework.boot:spring-boot-starter-validation"
@@ -89,7 +90,9 @@ dependencies {
 
     // Testing
     testImplementation "org.springframework.boot:spring-boot-starter-test"
-    testImplementation "org.wiremock:wiremock-standalone:3.3.1"
+    testImplementation "org.springframework.boot:spring-boot-resttestclient"
+    testImplementation "org.wiremock:wiremock-standalone:3.13.3"
+    testRuntimeOnly "org.junit.platform:junit-platform-launcher"
 }
 
 dependencyManagement {
@@ -102,13 +105,14 @@ springBoot {
     buildInfo()
 }
 
-task prepareGitHooks(type: Copy) {
+tasks.register('prepareGitHooks', Copy) {
     from "$projectDir/git-hooks"
     into "$projectDir/.git/hooks"
     include "*"
 }
-tasks.matching { it.name != 'prepareGitHooks' }.all { Task task -> task.dependsOn prepareGitHooks }
-
+tasks.named('classes') {
+    dependsOn 'prepareGitHooks'
+}
 
 tasks.named('test') {
     useJUnitPlatform()
@@ -120,12 +124,12 @@ openApi {
     outputFileName.set("openapi.json")
 }
 
-task copySwaggerUI(type: Copy) {
+tasks.register('copySwaggerUI', Copy) {
     from 'src/main/resources/static/api-docs'
     into "${buildDir}/reports/openapi"
     include '*.html'
 }
 
 tasks.named('generateOpenApiDocs') {
-    finalizedBy copySwaggerUI
+    finalizedBy 'copySwaggerUI'
 }

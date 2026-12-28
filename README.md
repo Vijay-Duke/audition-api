@@ -3,7 +3,7 @@
 [![Build](https://github.com/Vijay-Duke/audition-api/actions/workflows/ci.yml/badge.svg)](https://github.com/Vijay-Duke/audition-api/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/Vijay-Duke/audition-api/actions/workflows/codeql.yml/badge.svg)](https://github.com/Vijay-Duke/audition-api/actions/workflows/codeql.yml)
 [![Java](https://img.shields.io/badge/Java-17-orange.svg)](https://openjdk.org/projects/jdk/17/)
-[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.0.3-brightgreen.svg)](https://spring.io/projects/spring-boot)
+[![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.2.1-brightgreen.svg)](https://spring.io/projects/spring-boot)
 [![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE)
 ![Profile Views](https://komarev.com/ghpvc/?username=Vijay-Duke&repo=audition-api)
 
@@ -42,8 +42,8 @@ This is meant to be used for job applications and MUST showcase your full skills
 ### Prerequisite tooling
 
 - Any Springboot/Java IDE. Ideally IntelliJIdea.
-- Java 17
-- Gradle 8
+- JDK 17 for local development and CI. The Docker build uses Temurin 25 and compiles for Java 17.
+- Use the included Gradle 9.9.3 wrapper (`./gradlew` or `gradlew.bat`).
   
 ### Prerequisite knowledge
 
@@ -196,7 +196,7 @@ logging:
 
 ```bash
 # Build and run tests
-./gradlew clean build
+./gradlew clean build jacocoTestCoverageVerification
 
 # Run the application (default profile)
 ./gradlew bootRun

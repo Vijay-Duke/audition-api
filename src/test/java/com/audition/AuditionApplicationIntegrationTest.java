@@ -2,6 +2,7 @@ package com.audition;
 
 import static com.github.tomakehurst.wiremock.client.WireMock.aResponse;
 import static com.github.tomakehurst.wiremock.client.WireMock.get;
+import static com.github.tomakehurst.wiremock.client.WireMock.getRequestedFor;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlEqualTo;
 import static com.github.tomakehurst.wiremock.client.WireMock.urlPathEqualTo;
 import static org.assertj.core.api.Assertions.assertThat;
@@ -16,18 +17,21 @@ import org.junit.jupiter.api.DisplayName;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.boot.resttestclient.TestRestTemplate;
+import org.springframework.boot.resttestclient.autoconfigure.AutoConfigureTestRestTemplate;
 import org.springframework.boot.test.context.SpringBootTest;
-import org.springframework.boot.test.web.client.TestRestTemplate;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.test.context.DynamicPropertyRegistry;
 import org.springframework.test.context.DynamicPropertySource;
 
+@AutoConfigureTestRestTemplate
 @SpringBootTest(webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT)
 @DisplayName("Audition API Integration Tests")
 class AuditionApplicationIntegrationTest {
 
     private static final String CONTENT_TYPE = "Content-Type";
+    private static final String POSTS_PATH = "/posts";
 
     @SuppressWarnings("PMD.FieldNamingConventions") // WireMock conventionally uses camelCase for server instances
     private static final WireMockServer wireMockServer;
@@ -67,7 +71,7 @@ class AuditionApplicationIntegrationTest {
         @DisplayName("Should return posts from upstream API")
         void shouldReturnPostsFromUpstreamApi() {
             // Arrange
-            wireMockServer.stubFor(get(urlPathEqualTo("/posts"))
+            wireMockServer.stubFor(get(urlPathEqualTo(POSTS_PATH))
                 .willReturn(aResponse()
                     .withStatus(200)
                     .withHeader(CONTENT_TYPE, APPLICATION_JSON_VALUE)
@@ -307,7 +311,7 @@ class AuditionApplicationIntegrationTest {
         @DisplayName("Should return 503 when upstream API is unavailable")
         void shouldReturn503WhenUpstreamUnavailable() {
             // Arrange
-            wireMockServer.stubFor(get(urlPathEqualTo("/posts"))
+            wireMockServer.stubFor(get(urlPathEqualTo(POSTS_PATH))
                 .willReturn(aResponse()
                     .withStatus(500)));
 
@@ -322,7 +326,7 @@ class AuditionApplicationIntegrationTest {
         @DisplayName("Should return 429 when rate limited with rate limit headers")
         void shouldReturn429WhenRateLimited() {
             // Arrange
-            wireMockServer.stubFor(get(urlPathEqualTo("/posts"))
+            wireMockServer.stubFor(get(urlPathEqualTo(POSTS_PATH))
                 .willReturn(aResponse()
                     .withStatus(429)));
 
@@ -331,6 +335,7 @@ class AuditionApplicationIntegrationTest {
 
             // Assert
             assertThat(response.getStatusCode()).isEqualTo(HttpStatus.TOO_MANY_REQUESTS);
+            wireMockServer.verify(1, getRequestedFor(urlPathEqualTo(POSTS_PATH)));
             assertThat(response.getBody()).contains("rate limit");
             assertThat(response.getHeaders().getFirst("Retry-After")).isEqualTo("60");
             assertThat(response.getHeaders().getFirst("X-RateLimit-Limit")).isEqualTo("100");
