@@ -1,5 +1,5 @@
 {
-  "openapi": "3.0.1",
+  "openapi": "3.1.0",
   "info": {
     "title": "OpenAPI definition",
     "version": "v0"
@@ -36,16 +36,6 @@
           }
         ],
         "responses": {
-          "400": {
-            "description": "Invalid request parameters",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetail"
-                }
-              }
-            }
-          },
           "200": {
             "description": "Successfully retrieved posts",
             "content": {
@@ -55,6 +45,16 @@
                   "items": {
                     "$ref": "#/components/schemas/AuditionPost"
                   }
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid request parameters",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
                 }
               }
             }
@@ -87,8 +87,9 @@
             "description": "Post ID",
             "required": true,
             "schema": {
-              "minimum": 1,
-              "type": "string"
+              "type": "string",
+              "exclusiveMinimum": 0,
+              "minimum": 1
             },
             "example": 1
           }
@@ -107,8 +108,8 @@
               }
             }
           },
-          "503": {
-            "description": "Upstream service unavailable",
+          "400": {
+            "description": "Invalid post ID (must be positive number)",
             "content": {
               "application/json": {
                 "schema": {
@@ -117,8 +118,8 @@
               }
             }
           },
-          "400": {
-            "description": "Invalid post ID (must be positive number)",
+          "503": {
+            "description": "Upstream service unavailable",
             "content": {
               "application/json": {
                 "schema": {
@@ -145,8 +146,9 @@
             "description": "Post ID",
             "required": true,
             "schema": {
-              "minimum": 1,
-              "type": "string"
+              "type": "string",
+              "exclusiveMinimum": 0,
+              "minimum": 1
             },
             "example": 1
           },
@@ -162,26 +164,6 @@
           }
         ],
         "responses": {
-          "404": {
-            "description": "Post not found",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetail"
-                }
-              }
-            }
-          },
-          "503": {
-            "description": "Upstream service unavailable",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ProblemDetail"
-                }
-              }
-            }
-          },
           "200": {
             "description": "Successfully retrieved post",
             "content": {
@@ -201,6 +183,26 @@
                 }
               }
             }
+          },
+          "404": {
+            "description": "Post not found",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
+          },
+          "503": {
+            "description": "Upstream service unavailable",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ProblemDetail"
+                }
+              }
+            }
           }
         }
       }
@@ -210,13 +212,15 @@
     "schemas": {
       "PostSearchCriteria": {
         "type": "object",
+        "description": "Search criteria for filtering, paginating, and sorting posts",
         "properties": {
           "userId": {
-            "minimum": 1,
             "type": "integer",
-            "description": "Filter by user ID",
             "format": "int32",
-            "example": 1
+            "description": "Filter by user ID",
+            "example": 1,
+            "exclusiveMinimum": 0,
+            "minimum": 1
           },
           "titleContains": {
             "type": "string",
@@ -224,43 +228,43 @@
             "example": "sunt"
           },
           "page": {
-            "minimum": 1,
             "type": "integer",
-            "description": "Page number (1-based). Must be used together with \u0027size\u0027",
             "format": "int32",
-            "example": 1
+            "description": "Page number (1-based). Must be used together with \u0027size\u0027",
+            "example": 1,
+            "minimum": 1
           },
           "size": {
-            "maximum": 100,
-            "minimum": 1,
             "type": "integer",
-            "description": "Number of items per page (max 100). Must be used together with \u0027page\u0027",
             "format": "int32",
-            "example": 10
+            "description": "Number of items per page (max 100). Must be used together with \u0027page\u0027",
+            "example": 10,
+            "exclusiveMinimum": 0,
+            "maximum": 100,
+            "minimum": 1
           },
           "sort": {
-            "pattern": "^(id|userId|title)$",
             "type": "string",
             "description": "Field to sort by",
-            "example": "id",
             "enum": [
               "id",
               "userId",
               "title"
-            ]
+            ],
+            "example": "id",
+            "pattern": "^(id|userId|title)$"
           },
           "order": {
-            "pattern": "^(?i)(asc|desc)$",
             "type": "string",
             "description": "Sort order",
-            "example": "asc",
             "enum": [
               "asc",
               "desc"
-            ]
+            ],
+            "example": "asc",
+            "pattern": "^(?i)(asc|desc)$"
           }
-        },
-        "description": "Search criteria for filtering, paginating, and sorting posts"
+        }
       },
       "ProblemDetail": {
         "type": "object",
@@ -285,25 +289,24 @@
           },
           "properties": {
             "type": "object",
-            "additionalProperties": {
-              "type": "object"
-            }
+            "additionalProperties": {}
           }
         }
       },
       "AuditionPost": {
         "type": "object",
+        "description": "A post from the audition API",
         "properties": {
           "userId": {
             "type": "integer",
-            "description": "ID of the user who created the post",
             "format": "int64",
+            "description": "ID of the user who created the post",
             "example": 1
           },
           "id": {
             "type": "integer",
-            "description": "Unique identifier of the post",
             "format": "int64",
+            "description": "Unique identifier of the post",
             "example": 1
           },
           "title": {
@@ -323,22 +326,22 @@
               "$ref": "#/components/schemas/Comment"
             }
           }
-        },
-        "description": "A post from the audition API"
+        }
       },
       "Comment": {
         "type": "object",
+        "description": "A comment on a post",
         "properties": {
           "postId": {
             "type": "integer",
-            "description": "ID of the post this comment belongs to",
             "format": "int64",
+            "description": "ID of the post this comment belongs to",
             "example": 1
           },
           "id": {
             "type": "integer",
-            "description": "Unique identifier of the comment",
             "format": "int64",
+            "description": "Unique identifier of the comment",
             "example": 1
           },
           "name": {
@@ -356,8 +359,7 @@
             "description": "Body content of the comment",
             "example": "laudantium enim quasi..."
           }
-        },
-        "description": "A comment on a post"
+        }
       }
     }
   }

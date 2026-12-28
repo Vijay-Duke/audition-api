@@ -3,15 +3,33 @@
 <head>
 <meta http-equiv="Content-Type" content="text/html; charset=utf-8"/>
 <meta http-equiv="x-ua-compatible" content="IE=edge"/>
-<title>Test results - Test Summary</title>
+<title>Test results - All Results</title>
 <link href="css/base-style.css" rel="stylesheet" type="text/css"/>
 <link href="css/style.css" rel="stylesheet" type="text/css"/>
 <script src="js/report.js" type="text/javascript"></script>
 </head>
 <body>
 <div id="content">
-<h1>Test Summary</h1>
-<div id="summary">
+<h1>All Results</h1>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="successGroup" href="#">Gradle Test Run :test</a>
+</li>
+</ul>
+<div class="tab">
+<h2>Gradle Test Run :test</h2>
+<h1>Gradle Test Run :test</h1>
+<div class="tab-container">
+<ul class="tabLinks">
+<li>
+<a class="" href="#">summary</a>
+</li>
+</ul>
+<div class="tab">
+<h2>summary</h2>
+<div>
+<div class="summary">
 <table>
 <tr>
 <td>
@@ -19,26 +37,26 @@
 <table>
 <tr>
 <td>
-<div class="infoBox" id="tests">
+<div class="infoBox">
 <div class="counter">259</div>
 <p>tests</p>
 </div>
 </td>
 <td>
-<div class="infoBox" id="failures">
+<div class="infoBox">
 <div class="counter">0</div>
 <p>failures</p>
 </div>
 </td>
 <td>
-<div class="infoBox" id="ignored">
+<div class="infoBox">
 <div class="counter">0</div>
-<p>ignored</p>
+<p>skipped</p>
 </div>
 </td>
 <td>
-<div class="infoBox" id="duration">
-<div class="counter">1m3.83s</div>
+<div class="infoBox duration">
+<div class="counter">26.636s</div>
 <p>duration</p>
 </div>
 </td>
@@ -47,7 +65,7 @@
 </div>
 </td>
 <td>
-<div class="infoBox success" id="successRate">
+<div class="infoBox success successRate">
 <div class="percent">100%</div>
 <p>successful</p>
 </div>
@@ -55,688 +73,200 @@
 </tr>
 </table>
 </div>
-<div id="tabs">
-<ul class="tabLinks">
-<li>
-<a href="#tab0">Packages</a>
-</li>
-<li>
-<a href="#tab1">Classes</a>
-</li>
-</ul>
-<div id="tab0" class="tab">
-<h2>Packages</h2>
-<table>
+<table class="test-results sortable">
 <thead>
 <tr>
-<th>Package</th>
-<th>Tests</th>
-<th>Failures</th>
-<th>Ignored</th>
-<th>Duration</th>
+<th>Child</th>
+<th>Name</th>
+<th data-sort-default="desc">Tests</th>
+<th data-sort-default="desc">Failures</th>
+<th data-sort-default="desc">Skipped</th>
+<th data-sort-default="desc">Duration</th>
 <th>Success rate</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td class="success">
-<a href="packages/com.audition.html">com.audition</a>
+<a href="com.audition.AuditionApplicationIntegrationTest/index.html">Audition API Integration Tests</a>
 </td>
-<td>19</td>
+<td class="path">com.audition.AuditionApplicationIntegrationTest</td>
+<td>15</td>
 <td>0</td>
 <td>0</td>
-<td>1m2.77s</td>
-<td class="success">100%</td>
+<td data-sort-value="15845">15.845s</td>
+<td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
 <td class="success">
-<a href="packages/com.audition.common.exception.html">com.audition.common.exception</a>
+<a href="com.audition.AuditionApplicationTests/index.html">AuditionApplication Integration Tests</a>
 </td>
+<td class="path">com.audition.AuditionApplicationTests</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="1062">1.062s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.common.exception.SystemExceptionTest/index.html">SystemException Tests</a>
+</td>
+<td class="path">com.audition.common.exception.SystemExceptionTest</td>
 <td>16</td>
 <td>0</td>
 <td>0</td>
-<td>0.014s</td>
-<td class="success">100%</td>
+<td data-sort-value="25">0.025s</td>
+<td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
 <td class="success">
-<a href="packages/com.audition.configuration.html">com.audition.configuration</a>
+<a href="com.audition.configuration.AuditionApiPropertiesTest/index.html">AuditionApiProperties Tests</a>
 </td>
-<td>46</td>
+<td class="path">com.audition.configuration.AuditionApiPropertiesTest</td>
+<td>17</td>
 <td>0</td>
 <td>0</td>
-<td>0.535s</td>
-<td class="success">100%</td>
+<td data-sort-value="21">0.021s</td>
+<td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
 <td class="success">
-<a href="packages/com.audition.integration.html">com.audition.integration</a>
+<a href="com.audition.configuration.MdcLoggingFilterTest/index.html">MdcLoggingFilterTest</a>
 </td>
+<td class="path">com.audition.configuration.MdcLoggingFilterTest</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="786">0.786s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.configuration.ResponseHeaderInjectorTest/index.html">ResponseHeaderInjector Tests</a>
+</td>
+<td class="path">com.audition.configuration.ResponseHeaderInjectorTest</td>
+<td>4</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="436">0.436s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.configuration.RestTemplateLoggingInterceptorTest/index.html">RestTemplateLoggingInterceptor Tests</a>
+</td>
+<td class="path">com.audition.configuration.RestTemplateLoggingInterceptorTest</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="169">0.169s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.configuration.WebServiceConfigurationTest/index.html">WebServiceConfiguration Tests</a>
+</td>
+<td class="path">com.audition.configuration.WebServiceConfigurationTest</td>
+<td>11</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="68">0.068s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.integration.AuditionIntegrationClientTest/index.html">AuditionIntegrationClient Tests</a>
+</td>
+<td class="path">com.audition.integration.AuditionIntegrationClientTest</td>
 <td>59</td>
 <td>0</td>
 <td>0</td>
-<td>0.348s</td>
-<td class="success">100%</td>
+<td data-sort-value="803">0.803s</td>
+<td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
 <td class="success">
-<a href="packages/com.audition.model.html">com.audition.model</a>
+<a href="com.audition.model.AuditionPostTest/index.html">AuditionPost Tests</a>
 </td>
-<td>72</td>
+<td class="path">com.audition.model.AuditionPostTest</td>
+<td>7</td>
 <td>0</td>
 <td>0</td>
-<td>0.055s</td>
-<td class="success">100%</td>
+<td data-sort-value="8">0.008s</td>
+<td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
 <td class="success">
-<a href="packages/com.audition.service.html">com.audition.service</a>
+<a href="com.audition.model.CommentTest/index.html">Comment Tests</a>
 </td>
+<td class="path">com.audition.model.CommentTest</td>
+<td>6</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="9">0.009s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.model.PostSearchCriteriaTest/index.html">PostSearchCriteria Tests</a>
+</td>
+<td class="path">com.audition.model.PostSearchCriteriaTest</td>
+<td>59</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="111">0.111s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.service.AuditionServiceTest/index.html">AuditionService Tests</a>
+</td>
+<td class="path">com.audition.service.AuditionServiceTest</td>
 <td>13</td>
 <td>0</td>
 <td>0</td>
-<td>0.052s</td>
-<td class="success">100%</td>
+<td data-sort-value="76">0.076s</td>
+<td class="success" data-sort-value="100">100%</td>
 </tr>
 <tr>
 <td class="success">
-<a href="packages/com.audition.web.html">com.audition.web</a>
+<a href="com.audition.web.advice.ExceptionControllerAdviceTest/index.html">ExceptionControllerAdvice Tests</a>
 </td>
+<td class="path">com.audition.web.advice.ExceptionControllerAdviceTest</td>
+<td>16</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="60">0.060s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.web.advice.ProblemDetailFactoryTest/index.html">ProblemDetailFactory Tests</a>
+</td>
+<td class="path">com.audition.web.advice.ProblemDetailFactoryTest</td>
+<td>8</td>
+<td>0</td>
+<td>0</td>
+<td data-sort-value="17">0.017s</td>
+<td class="success" data-sort-value="100">100%</td>
+</tr>
+<tr>
+<td class="success">
+<a href="com.audition.web.AuditionControllerTest/index.html">AuditionController Tests</a>
+</td>
+<td class="path">com.audition.web.AuditionControllerTest</td>
 <td>10</td>
 <td>0</td>
 <td>0</td>
-<td>0.031s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="packages/com.audition.web.advice.html">com.audition.web.advice</a>
-</td>
-<td>24</td>
-<td>0</td>
-<td>0</td>
-<td>0.025s</td>
-<td class="success">100%</td>
+<td data-sort-value="62">0.062s</td>
+<td class="success" data-sort-value="100">100%</td>
 </tr>
 </tbody>
 </table>
 </div>
-<div id="tab1" class="tab">
-<h2>Classes</h2>
-<table>
-<thead>
-<tr>
-<th>Class</th>
-<th>Tests</th>
-<th>Failures</th>
-<th>Ignored</th>
-<th>Duration</th>
-<th>Success rate</th>
-</tr>
-</thead>
-<tbody>
-<tr>
-<td class="success">
-<a href="classes/com.audition.AuditionApplicationIntegrationTest.html">com.audition.AuditionApplicationIntegrationTest</a>
-</td>
-<td>0</td>
-<td>0</td>
-<td>0</td>
-<td>-</td>
-<td class="success">-</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests.html">com.audition.AuditionApplicationIntegrationTest$ErrorHandlingTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>1m2.43s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.AuditionApplicationIntegrationTest$GetCommentsForPostTests.html">com.audition.AuditionApplicationIntegrationTest$GetCommentsForPostTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.068s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.AuditionApplicationIntegrationTest$GetPostByIdTests.html">com.audition.AuditionApplicationIntegrationTest$GetPostByIdTests</a>
-</td>
-<td>5</td>
-<td>0</td>
-<td>0</td>
-<td>0.116s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.AuditionApplicationIntegrationTest$GetPostsTests.html">com.audition.AuditionApplicationIntegrationTest$GetPostsTests</a>
-</td>
-<td>7</td>
-<td>0</td>
-<td>0</td>
-<td>0.143s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.AuditionApplicationTests.html">com.audition.AuditionApplicationTests</a>
-</td>
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>0.014s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.common.exception.SystemExceptionTest$ConvenienceFactoryMethodTests.html">com.audition.common.exception.SystemExceptionTest$ConvenienceFactoryMethodTests</a>
-</td>
-<td>9</td>
-<td>0</td>
-<td>0</td>
-<td>0.008s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.common.exception.SystemExceptionTest$DefaultTitleConstantTests.html">com.audition.common.exception.SystemExceptionTest$DefaultTitleConstantTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.common.exception.SystemExceptionTest$InheritanceTests.html">com.audition.common.exception.SystemExceptionTest$InheritanceTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0.004s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.common.exception.SystemExceptionTest$OfMethodTests.html">com.audition.common.exception.SystemExceptionTest$OfMethodTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.common.exception.SystemExceptionTest$WithCauseMethodTests.html">com.audition.common.exception.SystemExceptionTest$WithCauseMethodTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.common.exception.SystemExceptionTest$WithStatusMethodTests.html">com.audition.common.exception.SystemExceptionTest$WithStatusMethodTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.common.exception.SystemExceptionTest$WithTitleAndStatusMethodTests.html">com.audition.common.exception.SystemExceptionTest$WithTitleAndStatusMethodTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.configuration.AuditionApiPropertiesTest.html">com.audition.configuration.AuditionApiPropertiesTest</a>
-</td>
-<td>17</td>
-<td>0</td>
-<td>0</td>
-<td>0.016s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.configuration.MdcLoggingFilterTest.html">com.audition.configuration.MdcLoggingFilterTest</a>
-</td>
-<td>8</td>
-<td>0</td>
-<td>0</td>
-<td>0.227s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.configuration.ResponseHeaderInjectorTest$ConstructorTests.html">com.audition.configuration.ResponseHeaderInjectorTest$ConstructorTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.162s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.configuration.ResponseHeaderInjectorTest$DoFilterTests.html">com.audition.configuration.ResponseHeaderInjectorTest$DoFilterTests</a>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0.020s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.configuration.RestTemplateLoggingInterceptorTest.html">com.audition.configuration.RestTemplateLoggingInterceptorTest</a>
-</td>
-<td>6</td>
-<td>0</td>
-<td>0</td>
-<td>0.066s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.configuration.WebServiceConfigurationTest$ObjectMapperTests.html">com.audition.configuration.WebServiceConfigurationTest$ObjectMapperTests</a>
-</td>
-<td>6</td>
-<td>0</td>
-<td>0</td>
-<td>0.005s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.configuration.WebServiceConfigurationTest$RestTemplateTests.html">com.audition.configuration.WebServiceConfigurationTest$RestTemplateTests</a>
-</td>
-<td>5</td>
-<td>0</td>
-<td>0</td>
-<td>0.039s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$BoundaryConditionTests.html">com.audition.integration.AuditionIntegrationClientTest$BoundaryConditionTests</a>
-</td>
-<td>9</td>
-<td>0</td>
-<td>0</td>
-<td>0.016s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$ConnectionErrorHandlingTests.html">com.audition.integration.AuditionIntegrationClientTest$ConnectionErrorHandlingTests</a>
-</td>
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>0.206s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$ErrorHandlingTests.html">com.audition.integration.AuditionIntegrationClientTest$ErrorHandlingTests</a>
-</td>
-<td>13</td>
-<td>0</td>
-<td>0</td>
-<td>0.044s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$FallbackMethodTests.html">com.audition.integration.AuditionIntegrationClientTest$FallbackMethodTests</a>
-</td>
-<td>6</td>
-<td>0</td>
-<td>0</td>
-<td>0.028s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$GetCommentsForPostTests.html">com.audition.integration.AuditionIntegrationClientTest$GetCommentsForPostTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$GetPostByIdTests.html">com.audition.integration.AuditionIntegrationClientTest$GetPostByIdTests</a>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0.005s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$GetPostWithCommentsTests.html">com.audition.integration.AuditionIntegrationClientTest$GetPostWithCommentsTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0.005s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$GetPostsTests.html">com.audition.integration.AuditionIntegrationClientTest$GetPostsTests</a>
-</td>
-<td>11</td>
-<td>0</td>
-<td>0</td>
-<td>0.019s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.integration.AuditionIntegrationClientTest$HttpStatusCodeHandlingTests.html">com.audition.integration.AuditionIntegrationClientTest$HttpStatusCodeHandlingTests</a>
-</td>
-<td>9</td>
-<td>0</td>
-<td>0</td>
-<td>0.022s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.AuditionPostTest$BuilderTests.html">com.audition.model.AuditionPostTest$BuilderTests</a>
-</td>
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.AuditionPostTest$EqualityTests.html">com.audition.model.AuditionPostTest$EqualityTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0.002s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.AuditionPostTest$ToStringTests.html">com.audition.model.AuditionPostTest$ToStringTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.CommentTest$BuilderTests.html">com.audition.model.CommentTest$BuilderTests</a>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.CommentTest$EqualityTests.html">com.audition.model.CommentTest$EqualityTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0.002s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.CommentTest$ToStringTests.html">com.audition.model.CommentTest$ToStringTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.PostSearchCriteriaTest$BuilderTests.html">com.audition.model.PostSearchCriteriaTest$BuilderTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.PostSearchCriteriaTest$CombinedValidationTests.html">com.audition.model.PostSearchCriteriaTest$CombinedValidationTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.007s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.PostSearchCriteriaTest$EqualsHashCodeTests.html">com.audition.model.PostSearchCriteriaTest$EqualsHashCodeTests</a>
-</td>
-<td>12</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.PostSearchCriteriaTest$PaginationValidationTests.html">com.audition.model.PostSearchCriteriaTest$PaginationValidationTests</a>
-</td>
-<td>14</td>
-<td>0</td>
-<td>0</td>
-<td>0.014s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.PostSearchCriteriaTest$SortValidationTests.html">com.audition.model.PostSearchCriteriaTest$SortValidationTests</a>
-</td>
-<td>22</td>
-<td>0</td>
-<td>0</td>
-<td>0.018s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.PostSearchCriteriaTest$ToStringTests.html">com.audition.model.PostSearchCriteriaTest$ToStringTests</a>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0.003s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.model.PostSearchCriteriaTest$UserIdValidationTests.html">com.audition.model.PostSearchCriteriaTest$UserIdValidationTests</a>
-</td>
-<td>5</td>
-<td>0</td>
-<td>0</td>
-<td>0.005s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.service.AuditionServiceTest$GetCommentsForPostTests.html">com.audition.service.AuditionServiceTest$GetCommentsForPostTests</a>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0.025s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.service.AuditionServiceTest$GetPostByIdTests.html">com.audition.service.AuditionServiceTest$GetPostByIdTests</a>
-</td>
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>0.017s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.service.AuditionServiceTest$GetPostsTests.html">com.audition.service.AuditionServiceTest$GetPostsTests</a>
-</td>
-<td>6</td>
-<td>0</td>
-<td>0</td>
-<td>0.010s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.AuditionControllerTest$GetCommentsForPostTests.html">com.audition.web.AuditionControllerTest$GetCommentsForPostTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.AuditionControllerTest$GetPostByIdTests.html">com.audition.web.AuditionControllerTest$GetPostByIdTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0.007s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.AuditionControllerTest$GetPostsTests.html">com.audition.web.AuditionControllerTest$GetPostsTests</a>
-</td>
-<td>3</td>
-<td>0</td>
-<td>0</td>
-<td>0.004s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.AuditionControllerTest$InputValidationTests.html">com.audition.web.AuditionControllerTest$InputValidationTests</a>
-</td>
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>0.019s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.advice.ExceptionControllerAdviceTest$HandleHttpClientExceptionTests.html">com.audition.web.advice.ExceptionControllerAdviceTest$HandleHttpClientExceptionTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0.002s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.advice.ExceptionControllerAdviceTest$HandleMainExceptionTests.html">com.audition.web.advice.ExceptionControllerAdviceTest$HandleMainExceptionTests</a>
-</td>
-<td>5</td>
-<td>0</td>
-<td>0</td>
-<td>0.013s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.advice.ExceptionControllerAdviceTest$HandleSystemExceptionTests.html">com.audition.web.advice.ExceptionControllerAdviceTest$HandleSystemExceptionTests</a>
-</td>
-<td>9</td>
-<td>0</td>
-<td>0</td>
-<td>0.007s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.advice.ProblemDetailFactoryTest$CreateProblemDetailTests.html">com.audition.web.advice.ProblemDetailFactoryTest$CreateProblemDetailTests</a>
-</td>
-<td>4</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.advice.ProblemDetailFactoryTest$CreateRateLimitHeadersTests.html">com.audition.web.advice.ProblemDetailFactoryTest$CreateRateLimitHeadersTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.advice.ProblemDetailFactoryTest$CreateValidationProblemDetailTests.html">com.audition.web.advice.ProblemDetailFactoryTest$CreateValidationProblemDetailTests</a>
-</td>
-<td>1</td>
-<td>0</td>
-<td>0</td>
-<td>0.001s</td>
-<td class="success">100%</td>
-</tr>
-<tr>
-<td class="success">
-<a href="classes/com.audition.web.advice.ProblemDetailFactoryTest$FormatFieldErrorTests.html">com.audition.web.advice.ProblemDetailFactoryTest$FormatFieldErrorTests</a>
-</td>
-<td>2</td>
-<td>0</td>
-<td>0</td>
-<td>0s</td>
-<td class="success">100%</td>
-</tr>
-</tbody>
-</table>
+</div>
+</div>
 </div>
 </div>
 <div id="footer">
@@ -746,7 +276,7 @@
 <input id="line-wrapping-toggle" type="checkbox" autocomplete="off"/>
 </label>
 </div>Generated by 
-<a href="http://www.gradle.org">Gradle 7.6</a> at Dec 28, 2026, 4:57:59 AM</p>
+<a href="https://www.gradle.org">Gradle 9.9.3</a> at Dec 28, 2026, 3:13:19 PM</p>
 </div>
 </div>
 </body>
